@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio Ejemplo</title>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/img/hero.jpg" as="image">
+    <link rel="preload" href="/img/logo.png" as="image">
+
+    <!-- DaisyUI + Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Scroll suave para toda la página */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Tipografía serif elegante */
+        body {
+            font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            background-color: #f8f6f3;
+            color: #2d2d2d;
+        }
+
+        /* Títulos principales con serif bold */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* Texto de párrafos */
+        p {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* Colores actualizados */
+        :root {
+            --primary: #8b7355;
+            --primary-content: #ffffff;
+            --base-100: #ffffff;
+            --base-200: #f8f6f3;
+            --base-300: #e8e4df;
+            --base-content: #2d2d2d;
+        }
+
+        /* Hero con fondo más cálido */
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8f6f3 0%, #e8e4df 100%);
+        }
+
+        /* Espaciado para el header fijo */
+        .section-padding {
+            padding-top: 5rem;
+        }
+
+        /* Animaciones suaves */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effects para cards */
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+
+        /* Gradiente sutil para el hero */
+
+        /* Centrar mejor el contenido del carousel */
+        .carousel-item .card {
+            margin: 0 auto;
+        }
+
+        .carousel-item .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-base-100">
+    <!-- Navigation -->
+    <div class="navbar bg-base-100 shadow-sm sticky top-0 z-50">
+        <div class="navbar-start">
+            <div class="dropdown">
+                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16"></path>
+                    </svg>
+                </div>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#us">Nosotros</a></li>
+                    <li><a href="#clients">Clientes</a></li>
+                </ul>
+            </div>
+            <a href="#hero" class="btn btn-ghost text-xl font-bold text-green-900">
+                <img src="/img/66307.png?height=50&width=50" alt="Logo La Gresca" class="hidden md:block w-7 h-12 object-cover">
+                La Gresca
+            </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+                <li><a href="#features" class="hover:text-green-900">Servicios</a></li>
+                <li><a href="#how-it-works" class="hover:text-green-900">Nosotros</a></li>
+                <li><a href="#pricing" class="hover:text-green-900">Clientes</a></li>
+            </ul>
+        </div>
+        <div class="navbar-end">
+          <a href="tel:02317522025" class="btn bg-green-900 text-white hover:bg-green-800">
+            <i class="fas fa-phone"></i>
+            Llamanos</a>
+        </div>
+    </div>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="hero" class="relative py-20 bg-base-200">
+        <video
+            class="absolute inset-0 bg-b w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="/placeholder.svg?height=1080&width=1920"
+        >
+            <source src="/img/background.mp4" type="video/mp4">
+            <!-- Fallback image -->
+            <img src="/placeholder.svg?height=1080&width=1920" alt="Hero Background" class="w-full h-full object-cover">
+        </video>
+
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <div class="relative container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-1xl md:text-1xl font-bold mb-4 text-zinc-300">9 de Julio, Provincia de Buenos Aires</h2>
+                <h1 class="text-6xl md:text-6xl font-bold mb-4 text-white">Hacé crecer tu negocio agropecuario</h1>
+                <p class="text-xl text-zinc-300 max-w-2xl mx-auto">
+                    Contanos sobre tu empresa y te armamos una propuesta personalizada sin compromiso
+                </p>
+            </div>
+
+            <div class="max-w-xl mx-auto">
+                <div class="card bg-white bg-opacity-90 shadow-xl">
+                    <div class="card-body">
+                        <form id="contactForm" class="space-y-6">
+                            <!-- Nombre -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Nombre completo *</span>
+                                </label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido"
+                                       class="input input-bordered w-full" required>
+                                <div class="error-message text-error text-sm mt-1 hidden"></div>
+                            </div>
+
+                            <!-- Empresa -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Empresa o negocio *</span>
+                                </label>
+                                <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa"
+                                       class="input input-bordered w-full" required>
+                                <div class="error-message text-error text-sm mt-1 hidden"></div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Email *</span>
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com"
+                                       class="input input-bordered w-full" required>
+                                <div class="error-message text-error text-sm mt-1 hidden"></div>
+                            </div>
+
+                            <!-- Mensaje -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Mensaje *</span>
+                                </label>
+                                <textarea id="mensaje" name="mensaje" placeholder="Contanos sobre tu negocio y qué te gustaría lograr..."
+                                          class="textarea textarea-bordered h-32 w-full" required></textarea>
+                                <div class="error-message text-error text-sm mt-1 hidden"></div>
+                            </div>
+
+                            <!-- Botón de envío -->
+                            <div class="form-control mt-8">
+                                <button type="submit" class="btn bg-green-900 text-zinc-100 btn-lg w-full" id="submitBtn">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Enviar mensaje
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Mensaje de éxito -->
+                        <div id="successMessage" class="alert alert-success mt-6 hidden">
+                            <i class="fas fa-check-circle"></i>
+                            <span>¡Mensaje enviado correctamente! Te contactaremos pronto.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
